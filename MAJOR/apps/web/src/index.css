@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    /* Healthcare Themed Colors */
+    --primary: 215 80% 40%; /* Medical Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 144 100% 99%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
+    --danger: 0 84% 60%;
+    --danger-foreground: 0 0% 100%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 215 80% 40%;
+    --radius: 0.75rem;
+
+    /* Light Surface Tints */
+    --surface-blue: 215 80% 97%;
+    --surface-green: 142 71% 97%;
+    --surface-red: 0 84% 97%;
+    --surface-yellow: 38 92% 97%;
+
+    /* Detailed Report Brand Colors */
+    --brand-kelly: 100 41% 57%; /* #89be63 */
+    --brand-celadon: 110 25% 73%; /* #afcca9 */
+    --brand-lightblue: 197 71% 73%; /* #87CEEB */
+    --brand-lightgreen: 120 73% 75%; /* #90EE90 */
+    --brand-lightyellow: 60 100% 94%; /* #FFFFE0 */
+
+    /* Risk Levels */
+    --risk-low: 120 73% 75%; /* #90EE90 */
+    --risk-medium: 51 100% 50%; /* #FFD700 */
+    --risk-high: 0 100% 71%; /* #FF6B6B */
+
+    /* Semantic Colors */
+    --semantic-warning: 0 100% 71%; /* #FF6B6B */
+    --semantic-precaution: 39 100% 50%; /* #FFA500 */
+    --semantic-timeline: 300 47% 75%; /* #DDA0DD */
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 215 80% 60%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    
+    --surface-blue: 215 80% 12%;
+    --surface-green: 142 71% 12%;
+    --surface-red: 0 84% 12%;
+    --surface-yellow: 38 92% 12%;
+
+    /* Detailed Report Brand Colors (Dark Mode Adjustments) */
+    --brand-kelly: 100 41% 47%;
+    --brand-celadon: 110 25% 33%;
+    --brand-lightblue: 197 71% 33%;
+    --brand-lightgreen: 120 73% 35%;
+    --brand-lightyellow: 60 100% 24%;
+
+    --risk-low: 120 73% 35%;
+    --risk-medium: 51 100% 30%;
+    --risk-high: 0 100% 41%;
+
+    --semantic-warning: 0 100% 51%;
+    --semantic-precaution: 39 100% 40%;
+    --semantic-timeline: 300 47% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-balance tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-surface-blue { background-color: hsl(var(--surface-blue)); }
+  .bg-surface-green { background-color: hsl(var(--surface-green)); }
+  .bg-surface-red { background-color: hsl(var(--surface-red)); }
+  .bg-surface-yellow { background-color: hsl(var(--surface-yellow)); }
+  
+  .text-success { color: hsl(var(--success)); }
+  .text-warning { color: hsl(var(--warning)); }
+  .text-danger { color: hsl(var(--danger)); }
+
+  /* Print Utilities */
+  @media print {
+    .print-hidden {
+      display: none !important;
+    }
+    .print-break-inside-avoid {
+      break-inside: avoid;
+    }
+    .print-exact-colors {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      background-color: white !important;
+    }
+  }
+}
+
+.pulse-emergency {
+  animation: pulse-emergency 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-emergency {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); box-shadow: 0 0 25px hsl(var(--danger) / 0.6); }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 10px;
+}
